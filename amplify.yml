@@ -1,0 +1,22 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 22 && nvm use 22
+        - npm ci
+    build:
+      commands:
+        # Amplify's SSR runtime only sees env vars that are baked in at build
+        # time, so copy the lead-email settings from the Amplify app's
+        # environment variables into .env.production before building.
+        - env | grep -E '^(RESEND_API_KEY|SENDGRID_API_KEY|LEAD_NOTIFICATION_EMAIL|LEAD_EMAIL_FROM)=' >> .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - node_modules/**/*
