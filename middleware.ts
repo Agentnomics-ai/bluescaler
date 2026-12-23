@@ -18,7 +18,12 @@ const LOCALE_HEADER = "x-bluescaler-locale";
  * geo), then the browser's own language preference, then English.
  */
 function detectLocale(request: NextRequest): Locale {
-  const country = request.headers.get("x-vercel-ip-country")?.toUpperCase();
+  // Vercel sends x-vercel-ip-country; AWS Amplify (CloudFront) sends
+  // cloudfront-viewer-country. Read whichever the host provides.
+  const country = (
+    request.headers.get("x-vercel-ip-country") ??
+    request.headers.get("cloudfront-viewer-country")
+  )?.toUpperCase();
   if (country && ARABIC_FIRST_COUNTRIES.has(country)) return "ar";
 
   const accept = request.headers.get("accept-language")?.toLowerCase() ?? "";

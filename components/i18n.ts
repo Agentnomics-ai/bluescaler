@@ -15,7 +15,8 @@ export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /**
  * Visitors from these countries get Arabic unless they've chosen otherwise.
- * ISO 3166-1 alpha-2, matched against Vercel's x-vercel-ip-country header.
+ * ISO 3166-1 alpha-2, matched against the host's visitor-country header
+ * (x-vercel-ip-country on Vercel, cloudfront-viewer-country on Amplify).
  */
 export const ARABIC_FIRST_COUNTRIES = new Set([
   "AE", // United Arab Emirates
